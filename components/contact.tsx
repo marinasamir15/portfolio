@@ -1,5 +1,5 @@
-import { MapPin } from "lucide-react";
-import { profile } from "@/lib/data";
+// import { MapPin } from "lucide-react";
+// import { profile } from "@/lib/data";
 import { ContactForm } from "./contact-form";
 import { Reveal } from "./motion";
 import { Eyebrow, SocialLinks } from "./ui";
@@ -18,11 +18,11 @@ export function Contact() {
           <p className="text-muted-foreground mt-8 max-w-md text-lg leading-relaxed font-light">
             Have a project in mind or want to discuss a role? I&apos;d love to hear about it.
           </p>
-          <p className="text-muted-foreground mt-4 flex items-center gap-2">
-            <MapPin aria-hidden className="text-primary size-5" />
-            {profile.location}
-          </p>
-          <SocialLinks className="mt-8" />
+          {/* <p className="text-muted-foreground mt-4 flex items-center gap-2"> */}
+            {/* <MapPin aria-hidden className="text-primary size-5" /> */}
+            {/* {profile.location} */}
+          {/* </p> */}
+          <SocialLinks className="mt-8" showPhone />
         </Reveal>
         <Reveal className="w-full lg:w-7/12" delay={0.1}>
           <div className="bg-card/40 rounded-[2rem] border p-8 shadow-2xl backdrop-blur-xl md:p-12">

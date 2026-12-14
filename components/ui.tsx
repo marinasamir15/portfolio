@@ -1,4 +1,4 @@
-import { BriefcaseBusiness, CodeXml, Mail } from "lucide-react";
+import { BriefcaseBusiness, CodeXml, Mail, Phone } from "lucide-react";
 import type { ReactNode } from "react";
 import { profile } from "@/lib/data";
 
@@ -33,10 +33,12 @@ const socials = [
   { label: "Email", href: `mailto:${profile.email}`, Icon: Mail },
 ];
 
-export function SocialLinks({ className = "" }: { className?: string }) {
+const phoneLink = { label: `Call ${profile.phone}`, href: `tel:${profile.phone.replaceAll(" ", "")}`, Icon: Phone };
+
+export function SocialLinks({ className = "", showPhone = false }: { className?: string; showPhone?: boolean }) {
   return (
     <div className={`flex gap-6 ${className}`}>
-      {socials.map(({ label, href, Icon }) => (
+      {(showPhone ? [...socials, phoneLink] : socials).map(({ label, href, Icon }) => (
         <a
           key={label}
           href={href}

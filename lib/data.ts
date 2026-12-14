@@ -9,6 +9,7 @@ export const profile = {
   intro:
     "I build responsive web applications with Next.js and React, connect them to REST APIs, and automate the work around them with AI agents.",
   email: "marinasamir15102001@gmail.com",
+  phone: "+20 120 124 2302",
   location: "Assiut, Egypt",
   github: "https://github.com/marinasamir15",
   linkedin: "https://www.linkedin.com/in/marina-samir-a0a474287/",

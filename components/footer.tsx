@@ -23,7 +23,7 @@ export function Footer() {
                 something <span className="text-primary">great.</span>
               </span>
             </p>
-            <SocialLinks className="mt-10 justify-center md:justify-start" />
+            <SocialLinks className="mt-10 justify-center md:justify-start" showPhone />
           </div>
           <nav aria-label="Footer">
             <h2 className="text-muted-foreground mb-6 text-sm font-semibold tracking-widest uppercase">Navigation</h2>
