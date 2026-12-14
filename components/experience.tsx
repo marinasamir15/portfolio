@@ -1,5 +1,6 @@
 import { Building2, ExternalLink, Laptop } from "lucide-react";
 import { experiences } from "@/lib/data";
+import { CardStack } from "./card-stack";
 import { SectionHeading } from "./ui";
 
 const icons = { company: Building2, freelance: Laptop };
@@ -16,7 +17,7 @@ export function Experience() {
       </SectionHeading>
 
       <div className="relative mx-auto w-full max-w-7xl px-6">
-        <ol className="relative flex w-full flex-col pt-8">
+        <CardStack className="relative flex w-full flex-col pt-8">
           <li aria-hidden className="from-primary/50 via-primary/20 absolute top-8 bottom-0 left-40 hidden w-px bg-linear-to-b to-transparent lg:block" />
           {experiences.map((job, i) => {
             const Icon = icons[job.icon];
@@ -24,11 +25,11 @@ export function Experience() {
               <li
                 key={job.period}
                 style={{ zIndex: i + 1 }}
-                className="relative mb-10 flex w-full flex-col lg:flex-row lg:gap-10 lg:[@media(min-height:820px)]:sticky lg:[@media(min-height:820px)]:top-28"
+                className="stack-card relative mb-10 flex w-full flex-col lg:flex-row lg:gap-10"
               >
                 <div className="relative hidden w-40 shrink-0 pt-9 lg:block">
                   <div className="bg-background ring-primary absolute top-10 -right-1.5 h-3 w-3 rounded-full ring-4" />
-                  <p className="text-primary font-mono text-xs leading-5 font-bold whitespace-nowrap">{job.period}</p>
+                  <p className="bg-background text-primary w-34 rounded font-mono text-xs leading-5 font-bold whitespace-nowrap">{job.period}</p>
                 </div>
                 <article className="group bg-card relative flex-1 overflow-hidden rounded-2xl border p-5 shadow-xl transition-transform duration-500 sm:rounded-3xl md:p-6 xl:mr-40 lg:hover:scale-[1.01]">
                   <div className="bg-primary absolute top-0 left-0 h-1.5 w-full opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
@@ -57,11 +58,11 @@ export function Experience() {
                     </span>
                   </header>
 
-                  <div className={`mt-6 mb-8 h-px w-full bg-linear-to-r ${rule}`} />
+                  <div className={`my-6 h-px w-full bg-linear-to-r ${rule}`} />
 
                   <div className="flex flex-col gap-8 md:flex-row">
                     <div className="space-y-4 md:w-3/5">
-                      <p className="text-muted-foreground text-base leading-relaxed font-light md:text-lg">{job.summary}</p>
+                      <p className="text-muted-foreground text-base leading-relaxed font-light">{job.summary}</p>
                       <ul className="space-y-3">
                         {job.points.map((point) => (
                           <li key={point} className="flex gap-3">
@@ -91,7 +92,7 @@ export function Experience() {
               </li>
             );
           })}
-        </ol>
+        </CardStack>
       </div>
     </section>
   );

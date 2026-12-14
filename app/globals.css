@@ -82,3 +82,14 @@
   html { scroll-behavior: auto; }
   *, ::before, ::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* Experience cards: pin below the navbar, or higher if the card would not fit the window. */
+@media (min-width: 64rem) {
+  .stack-card {
+    position: sticky;
+    top: min(7rem, calc(100vh - var(--stack-h, 0px) - 1rem));
+  }
+  .stack-card article {
+    min-height: var(--stack-h, 0px);
+  }
+}
