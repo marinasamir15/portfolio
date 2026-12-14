@@ -36,7 +36,7 @@ export function Hero() {
             Contact Me
           </a>
         </div>
-        <SocialLinks className="mt-12" />
+        <SocialLinks className="mt-12" showPhone />
       </div>
 
       <a href="#about" aria-label="Scroll to next section" className="group absolute bottom-10 left-1/2 z-20 -translate-x-1/2">
