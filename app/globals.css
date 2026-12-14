@@ -45,6 +45,17 @@
   --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --animate-scroll-dot: scroll-dot 1.6s ease-in-out infinite;
+  --animate-twinkle: twinkle 2s infinite;
+  --animate-cloud: cloud 6s infinite;
+
+  @keyframes twinkle {
+    40% { transform: scale(1.2); }
+    80% { transform: scale(0.8); }
+  }
+  @keyframes cloud {
+    40% { transform: translateX(4px); }
+    80% { transform: translateX(-4px); }
+  }
 
   @keyframes scroll-dot {
     0% { transform: translateY(0); opacity: 1; }
