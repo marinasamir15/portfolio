@@ -39,10 +39,6 @@ export function ProfileCard() {
               transform: "scale(1.1)",
             }}
           />
-          <div
-            className="absolute inset-0 opacity-0 mix-blend-overlay transition-opacity duration-300 group-hover:opacity-100"
-            style={{ background: "radial-gradient(circle at var(--px, 50%) var(--py, 50%), #fff, transparent 60%)" }}
-          />
           {photo ? (
             <>
               {/* Unoptimized so a deleted file isn't still served from the image cache. */}
@@ -54,6 +50,19 @@ export function ProfileCard() {
                 onError={() => setPhotoFailed(true)}
                 className="object-cover object-top"
               />
+              {/* On hover the wall blurs and lights up under the cursor, while the cut-out on top stays sharp. */}
+              {profile.photoHover && (
+                <div aria-hidden>
+                  <div className="absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                    <Image src={profile.photoHover.backdrop} alt="" fill unoptimized className="object-cover object-top" />
+                    <div
+                      className="absolute inset-0 mix-blend-overlay"
+                      style={{ background: "radial-gradient(circle at var(--px, 50%) var(--py, 50%), rgb(255 228 205 / 0.65), rgb(0 0 0 / 0.45) 75%)" }}
+                    />
+                  </div>
+                  <Image src={profile.photoHover.person} alt="" fill unoptimized className="object-cover object-top" />
+                </div>
+              )}
               <div className="absolute inset-x-0 bottom-0 h-2/5 bg-linear-to-t from-black/85 via-black/45 to-transparent" />
             </>
           ) : (

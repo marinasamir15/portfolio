@@ -16,6 +16,8 @@ export const profile = {
   cv: "/Marina-Samir-CV.pdf",
   /** Portrait in /public. Delete the file (or set this to null) to show the "MS" monogram instead. */
   photo: "/marina.jpg" as string | null,
+  /** Hover effect layers made from `photo`. If you change the photo, remake these or set this to null. */
+  photoHover: { person: "/marina-cutout.webp", backdrop: "/marina-backdrop.webp" } as { person: string; backdrop: string } | null,
 };
 
 export const navItems = [
